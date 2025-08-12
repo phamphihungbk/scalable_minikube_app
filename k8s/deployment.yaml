@@ -14,11 +14,14 @@ spec:
       labels:
         app: scalable-minikube-app
     spec:
+      terminationGracePeriodSeconds: 10
       containers:
         - name: app
-          image: scalable-minikube-app:latest
+          image: scalable-minikube-app:local
+          imagePullPolicy: IfNotPresent
           ports:
-            - containerPort: 3000
+            - name: http
+              containerPort: 3000
           resources:
             requests:
               cpu: "100m"
