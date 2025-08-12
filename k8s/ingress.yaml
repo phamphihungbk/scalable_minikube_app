@@ -1,0 +1,17 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: scalable-minikube-app
+spec:
+  ingressClassName: nginx
+  rules:
+  - host: scalable-minikube.local
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: scalable-minikube-app
+            port:
+              number: 80

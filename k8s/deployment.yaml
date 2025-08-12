@@ -1,0 +1,40 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: scalable-minikube-app
+  labels:
+    app: scalable-minikube-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: scalable-minikube-app
+  template:
+    metadata:
+      labels:
+        app: scalable-minikube-app
+    spec:
+      containers:
+        - name: app
+          image: scalable-minikube-app:latest
+          ports:
+            - containerPort: 3000
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "500m"
+              memory: "256Mi"
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 3000
+            initialDelaySeconds: 2
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 3000
+            initialDelaySeconds: 5
+            periodSeconds: 10
